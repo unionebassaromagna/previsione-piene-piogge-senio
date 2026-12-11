@@ -1,0 +1,1156 @@
+{
+  "schema_version": 4,
+  "basin": "Fiume Senio",
+  "csv_signature": "[[\"senio_dic_2025.xlsx\", 42736, 1768377686], [\"senio_mar_2025.xlsx\", 32127, 1742474002]]",
+  "event_files": [
+    "senio_dic_2025.xlsx",
+    "senio_mar_2025.xlsx"
+  ],
+  "event_names": [
+    "Marzo 2025",
+    "Dicembre 2025"
+  ],
+  "n_events": 2,
+  "n_waves_matched": 3,
+  "stations_order": [
+    "Casola Valsenio",
+    "Tebano",
+    "Castelbolognese",
+    "Ponte Felisio",
+    "Cotignola",
+    "Fusignano",
+    "Alfonsine"
+  ],
+  "reach_lags_minutes": {
+    "Casola Valsenio -> Tebano": 105,
+    "Tebano -> Castelbolognese": 105,
+    "Castelbolognese -> Ponte Felisio": 75,
+    "Ponte Felisio -> Cotignola": 105,
+    "Cotignola -> Fusignano": 115,
+    "Fusignano -> Alfonsine": 75
+  },
+  "waves": [
+    {
+      "evento": "Marzo 2025",
+      "onda": "Marzo 2025",
+      "principale": true,
+      "peaks": {
+        "Casola Valsenio": {
+          "level_m": 0.24,
+          "time_utc": "2025-03-14 19:00",
+          "truncated": false
+        },
+        "Tebano": {
+          "level_m": 5.45,
+          "time_utc": "2025-03-14 20:45",
+          "truncated": false
+        },
+        "Castelbolognese": {
+          "level_m": 5.1,
+          "time_utc": "2025-03-14 22:00",
+          "truncated": false
+        },
+        "Ponte Felisio": {
+          "level_m": 5.97,
+          "time_utc": "2025-03-14 23:30",
+          "truncated": false
+        },
+        "Cotignola": {
+          "level_m": 15.01,
+          "time_utc": "2025-03-15 00:15",
+          "truncated": false
+        },
+        "Fusignano": {
+          "level_m": 12.07,
+          "time_utc": "2025-03-15 02:15",
+          "truncated": false
+        },
+        "Alfonsine": {
+          "level_m": 12.22,
+          "time_utc": "2025-03-15 03:00",
+          "truncated": false
+        }
+      }
+    },
+    {
+      "evento": "Dicembre 2025",
+      "onda": "Dicembre 2025 (Onda 1)",
+      "principale": false,
+      "peaks": {
+        "Casola Valsenio": {
+          "level_m": -0.73,
+          "time_utc": "2025-12-24 16:15",
+          "truncated": false
+        },
+        "Tebano": {
+          "level_m": 4.26,
+          "time_utc": "2025-12-24 19:00",
+          "truncated": false
+        },
+        "Castelbolognese": {
+          "level_m": 3.83,
+          "time_utc": "2025-12-24 20:45",
+          "truncated": false
+        },
+        "Ponte Felisio": {
+          "level_m": 4.87,
+          "time_utc": "2025-12-24 22:00",
+          "truncated": false
+        },
+        "Cotignola": {
+          "level_m": 14.51,
+          "time_utc": "2025-12-25 00:00",
+          "truncated": false
+        },
+        "Fusignano": {
+          "level_m": 10.83,
+          "time_utc": "2025-12-25 02:15",
+          "truncated": false
+        },
+        "Alfonsine": {
+          "level_m": 10.71,
+          "time_utc": "2025-12-25 04:15",
+          "truncated": false
+        }
+      }
+    },
+    {
+      "evento": "Dicembre 2025",
+      "onda": "Dicembre 2025 (Onda 2)",
+      "principale": true,
+      "peaks": {
+        "Casola Valsenio": {
+          "level_m": -0.12,
+          "time_utc": "2025-12-25 16:30",
+          "truncated": false
+        },
+        "Tebano": {
+          "level_m": 5.77,
+          "time_utc": "2025-12-25 16:15",
+          "truncated": false
+        },
+        "Castelbolognese": {
+          "level_m": 5.53,
+          "time_utc": "2025-12-25 19:45",
+          "truncated": false
+        },
+        "Ponte Felisio": {
+          "level_m": 6.27,
+          "time_utc": "2025-12-25 21:00",
+          "truncated": false
+        },
+        "Cotignola": {
+          "level_m": 15.86,
+          "time_utc": "2025-12-25 22:45",
+          "truncated": false
+        },
+        "Fusignano": {
+          "level_m": 12.12,
+          "time_utc": "2025-12-26 00:30",
+          "truncated": false
+        },
+        "Alfonsine": {
+          "level_m": 12.11,
+          "time_utc": "2025-12-26 01:45",
+          "truncated": false
+        }
+      }
+    }
+  ],
+  "main_peaks_by_event": {
+    "Marzo 2025": {
+      "Casola Valsenio": {
+        "level_m": 0.24,
+        "time_utc": "2025-03-14 19:00",
+        "truncated": false
+      },
+      "Tebano": {
+        "level_m": 5.45,
+        "time_utc": "2025-03-14 20:45",
+        "truncated": false
+      },
+      "Castelbolognese": {
+        "level_m": 5.1,
+        "time_utc": "2025-03-14 22:00",
+        "truncated": false
+      },
+      "Ponte Felisio": {
+        "level_m": 5.97,
+        "time_utc": "2025-03-14 23:30",
+        "truncated": false
+      },
+      "Cotignola": {
+        "level_m": 15.01,
+        "time_utc": "2025-03-15 00:15",
+        "truncated": false
+      },
+      "Fusignano": {
+        "level_m": 12.07,
+        "time_utc": "2025-03-15 02:15",
+        "truncated": false
+      },
+      "Alfonsine": {
+        "level_m": 12.22,
+        "time_utc": "2025-03-15 03:00",
+        "truncated": false
+      }
+    },
+    "Dicembre 2025": {
+      "Casola Valsenio": {
+        "level_m": -0.12,
+        "time_utc": "2025-12-25 16:30",
+        "truncated": false
+      },
+      "Tebano": {
+        "level_m": 5.77,
+        "time_utc": "2025-12-25 16:15",
+        "truncated": false
+      },
+      "Castelbolognese": {
+        "level_m": 5.53,
+        "time_utc": "2025-12-25 19:45",
+        "truncated": false
+      },
+      "Ponte Felisio": {
+        "level_m": 6.27,
+        "time_utc": "2025-12-25 21:00",
+        "truncated": false
+      },
+      "Cotignola": {
+        "level_m": 15.86,
+        "time_utc": "2025-12-25 22:45",
+        "truncated": false
+      },
+      "Fusignano": {
+        "level_m": 12.12,
+        "time_utc": "2025-12-26 00:30",
+        "truncated": false
+      },
+      "Alfonsine": {
+        "level_m": 12.11,
+        "time_utc": "2025-12-26 01:45",
+        "truncated": false
+      }
+    }
+  },
+  "relations": {
+    "Casola Valsenio": {
+      "Tebano": {
+        "n_waves": 2,
+        "lag_hours": 1.75,
+        "lag_minutes": 105,
+        "lag_std_hours": 0.5,
+        "slope": 0.9302,
+        "intercept": 5.0829,
+        "ratio_median": 2.8937,
+        "x_offset": 2.0,
+        "w_ols": 1.0,
+        "curve_x": [
+          -1.375,
+          -1.14,
+          -1.05,
+          -1.0,
+          -0.92,
+          -0.795,
+          -0.71,
+          -0.53,
+          -0.29,
+          -0.12,
+          0.24
+        ],
+        "curve_y": [
+          2.01,
+          2.01,
+          2.184,
+          2.407,
+          2.758,
+          3.372,
+          4.197,
+          4.715,
+          4.892,
+          5.236,
+          5.45
+        ],
+        "slope_lo": 1.0592,
+        "slope_hi": 0.9551,
+        "corr": 0.953,
+        "mae_m": 0.13
+      },
+      "Castelbolognese": {
+        "n_waves": 3,
+        "lag_hours": 3.5,
+        "lag_minutes": 210,
+        "lag_std_hours": 0.66,
+        "slope": 1.117,
+        "intercept": 5.0471,
+        "ratio_median": 2.9415,
+        "x_offset": 2.0,
+        "w_ols": 1.0,
+        "curve_x": [
+          -1.4,
+          -1.115,
+          -1.03,
+          -0.98,
+          -0.9,
+          -0.79,
+          -0.73,
+          -0.68,
+          -0.53,
+          -0.27,
+          -0.115,
+          0.24
+        ],
+        "curve_y": [
+          1.041,
+          1.041,
+          1.21,
+          1.563,
+          1.988,
+          3.058,
+          3.792,
+          3.792,
+          4.612,
+          4.612,
+          5.272,
+          5.272
+        ],
+        "slope_lo": 1.8938,
+        "slope_hi": 1.6089,
+        "corr": 0.843,
+        "mae_m": 0.16
+      },
+      "Ponte Felisio": {
+        "n_waves": 3,
+        "lag_hours": 4.75,
+        "lag_minutes": 285,
+        "lag_std_hours": 0.59,
+        "slope": 0.9579,
+        "intercept": 5.8981,
+        "ratio_median": 3.3351,
+        "x_offset": 2.0,
+        "w_ols": 1.0,
+        "curve_x": [
+          -1.46,
+          -1.1,
+          -0.995,
+          -0.88,
+          -0.755,
+          -0.66,
+          -0.51,
+          -0.26,
+          -0.115,
+          0.24
+        ],
+        "curve_y": [
+          2.821,
+          2.821,
+          3.224,
+          3.708,
+          4.665,
+          4.896,
+          5.594,
+          5.594,
+          6.093,
+          6.093
+        ],
+        "slope_lo": 1.5301,
+        "slope_hi": 0.6655,
+        "corr": 0.863,
+        "mae_m": 0.15
+      },
+      "Cotignola": {
+        "n_waves": 3,
+        "lag_hours": 6.5,
+        "lag_minutes": 390,
+        "lag_std_hours": 1.03,
+        "slope": 0.5297,
+        "intercept": 15.2344,
+        "ratio_median": 8.4362,
+        "x_offset": 2.0,
+        "w_ols": 1.0,
+        "curve_x": [
+          -1.46,
+          -1.08,
+          -1.01,
+          -0.95,
+          -0.87,
+          -0.752,
+          -0.645,
+          -0.48,
+          -0.25,
+          -0.11,
+          0.24
+        ],
+        "curve_y": [
+          11.992,
+          12.353,
+          12.713,
+          13.221,
+          13.56,
+          14.358,
+          14.772,
+          15.008,
+          15.008,
+          15.379,
+          15.379
+        ],
+        "slope_lo": 2.411,
+        "slope_hi": 0.5154,
+        "corr": 0.639,
+        "mae_m": 0.31
+      },
+      "Fusignano": {
+        "n_waves": 3,
+        "lag_hours": 8.42,
+        "lag_minutes": 505,
+        "lag_std_hours": 1.16,
+        "slope": 1.0418,
+        "intercept": 11.8852,
+        "ratio_median": 6.4468,
+        "x_offset": 2.0,
+        "w_ols": 1.0,
+        "curve_x": [
+          -1.47,
+          -1.013,
+          -0.93,
+          -0.815,
+          -0.735,
+          -0.63,
+          -0.47,
+          -0.24,
+          -0.105,
+          0.24
+        ],
+        "curve_y": [
+          6.972,
+          9.333,
+          10.044,
+          10.38,
+          10.79,
+          11.206,
+          11.605,
+          11.605,
+          12.086,
+          12.086
+        ],
+        "slope_lo": 3.0,
+        "slope_hi": 0.6783,
+        "corr": 0.893,
+        "mae_m": 0.04
+      },
+      "Alfonsine": {
+        "n_waves": 3,
+        "lag_hours": 9.67,
+        "lag_minutes": 580,
+        "lag_std_hours": 1.67,
+        "slope": 1.2461,
+        "intercept": 11.9334,
+        "ratio_median": 6.4415,
+        "x_offset": 2.0,
+        "w_ols": 1.0,
+        "curve_x": [
+          -1.49,
+          -1.035,
+          -0.98,
+          -0.91,
+          -0.805,
+          -0.735,
+          -0.62,
+          -0.45,
+          -0.24,
+          -0.095,
+          0.24
+        ],
+        "curve_y": [
+          6.727,
+          9.358,
+          9.731,
+          10.05,
+          10.363,
+          10.707,
+          11.28,
+          11.676,
+          11.676,
+          12.11,
+          12.22
+        ],
+        "slope_lo": 3.0,
+        "slope_hi": 0.7881,
+        "corr": 0.918,
+        "mae_m": 0.03
+      }
+    },
+    "Tebano": {
+      "Castelbolognese": {
+        "n_waves": 3,
+        "lag_hours": 1.75,
+        "lag_minutes": 105,
+        "lag_std_hours": 0.96,
+        "slope": 0.9923,
+        "intercept": -0.3003,
+        "ratio_median": 0.9358,
+        "x_offset": 0.0,
+        "w_ols": 1.0,
+        "curve_x": [
+          1.62,
+          2.06,
+          2.25,
+          2.44,
+          2.73,
+          3.105,
+          3.425,
+          3.93,
+          4.26,
+          4.47,
+          4.765,
+          5.25,
+          5.45,
+          5.77
+        ],
+        "curve_y": [
+          0.46,
+          0.98,
+          1.28,
+          1.607,
+          2.008,
+          2.576,
+          2.996,
+          3.622,
+          3.83,
+          4.26,
+          4.596,
+          5.03,
+          5.1,
+          5.53
+        ],
+        "slope_lo": 1.3948,
+        "slope_hi": 0.9769,
+        "corr": 0.996,
+        "mae_m": 0.0
+      },
+      "Ponte Felisio": {
+        "n_waves": 3,
+        "lag_hours": 3.0,
+        "lag_minutes": 180,
+        "lag_std_hours": 0.89,
+        "slope": 0.8283,
+        "intercept": 1.4294,
+        "ratio_median": 1.0954,
+        "x_offset": 0.0,
+        "w_ols": 1.0,
+        "curve_x": [
+          1.55,
+          2.09,
+          2.28,
+          2.46,
+          2.79,
+          3.13,
+          3.47,
+          4.0,
+          4.26,
+          4.505,
+          4.775,
+          5.25,
+          5.45,
+          5.77
+        ],
+        "curve_y": [
+          2.174,
+          2.85,
+          3.09,
+          3.387,
+          3.74,
+          4.163,
+          4.464,
+          4.822,
+          4.87,
+          5.353,
+          5.568,
+          5.911,
+          5.97,
+          6.27
+        ],
+        "slope_lo": 1.2626,
+        "slope_hi": 0.7246,
+        "corr": 0.992,
+        "mae_m": 0.0
+      },
+      "Cotignola": {
+        "n_waves": 3,
+        "lag_hours": 4.75,
+        "lag_minutes": 285,
+        "lag_std_hours": 1.22,
+        "slope": 0.6839,
+        "intercept": 11.5979,
+        "ratio_median": 2.7541,
+        "x_offset": 0.0,
+        "w_ols": 1.0,
+        "curve_x": [
+          1.47,
+          2.145,
+          2.36,
+          2.54,
+          2.875,
+          3.195,
+          3.53,
+          4.04,
+          4.26,
+          4.54,
+          4.79,
+          5.26,
+          5.45,
+          5.77
+        ],
+        "curve_y": [
+          10.685,
+          12.281,
+          12.281,
+          13.113,
+          13.522,
+          14.07,
+          14.28,
+          14.46,
+          14.51,
+          14.52,
+          14.854,
+          14.99,
+          15.01,
+          15.86
+        ],
+        "slope_lo": 2.0194,
+        "slope_hi": 1.0894,
+        "corr": 0.901,
+        "mae_m": 0.0
+      },
+      "Fusignano": {
+        "n_waves": 3,
+        "lag_hours": 6.67,
+        "lag_minutes": 400,
+        "lag_std_hours": 1.14,
+        "slope": 0.8096,
+        "intercept": 7.496,
+        "ratio_median": 2.2147,
+        "x_offset": 0.0,
+        "w_ols": 1.0,
+        "curve_x": [
+          1.45,
+          2.19,
+          2.41,
+          2.63,
+          2.97,
+          3.28,
+          3.6,
+          4.105,
+          4.26,
+          4.575,
+          4.83,
+          5.29,
+          5.45,
+          5.77
+        ],
+        "curve_y": [
+          6.002,
+          8.879,
+          8.879,
+          9.875,
+          10.416,
+          10.499,
+          10.79,
+          10.83,
+          10.83,
+          11.342,
+          11.635,
+          11.96,
+          12.07,
+          12.12
+        ],
+        "slope_lo": 2.9041,
+        "slope_hi": 0.6507,
+        "corr": 0.936,
+        "mae_m": 0.0
+      },
+      "Alfonsine": {
+        "n_waves": 3,
+        "lag_hours": 7.92,
+        "lag_minutes": 475,
+        "lag_std_hours": 1.48,
+        "slope": 0.9122,
+        "intercept": 6.9729,
+        "ratio_median": 2.2422,
+        "x_offset": 0.0,
+        "w_ols": 1.0,
+        "curve_x": [
+          1.387,
+          2.23,
+          2.43,
+          2.68,
+          3.025,
+          3.31,
+          3.66,
+          4.215,
+          4.58,
+          4.85,
+          5.29,
+          5.45,
+          5.77
+        ],
+        "curve_y": [
+          6.72,
+          9.228,
+          9.556,
+          10.05,
+          10.415,
+          10.659,
+          10.699,
+          10.705,
+          11.588,
+          11.851,
+          12.089,
+          12.165,
+          12.165
+        ],
+        "slope_lo": 2.2562,
+        "slope_hi": 0.4845,
+        "corr": 0.913,
+        "mae_m": 0.07
+      }
+    },
+    "Castelbolognese": {
+      "Ponte Felisio": {
+        "n_waves": 3,
+        "lag_hours": 1.25,
+        "lag_minutes": 75,
+        "lag_std_hours": 0.12,
+        "slope": 0.7602,
+        "intercept": 2.0389,
+        "ratio_median": 1.1706,
+        "x_offset": 0.0,
+        "w_ols": 1.0,
+        "curve_x": [
+          0.09,
+          0.89,
+          1.26,
+          1.54,
+          1.97,
+          2.5,
+          2.955,
+          3.54,
+          3.83,
+          4.17,
+          4.53,
+          5.055,
+          5.53
+        ],
+        "curve_y": [
+          1.354,
+          2.78,
+          3.061,
+          3.31,
+          3.64,
+          4.05,
+          4.408,
+          4.755,
+          4.87,
+          5.304,
+          5.564,
+          5.946,
+          6.27
+        ],
+        "slope_lo": 1.216,
+        "slope_hi": 0.8235,
+        "corr": 0.989,
+        "mae_m": 0.0
+      },
+      "Cotignola": {
+        "n_waves": 3,
+        "lag_hours": 3.0,
+        "lag_minutes": 180,
+        "lag_std_hours": 0.42,
+        "slope": 0.6414,
+        "intercept": 12.035,
+        "ratio_median": 2.9431,
+        "x_offset": 0.0,
+        "w_ols": 1.0,
+        "curve_x": [
+          0.09,
+          1.0,
+          1.36,
+          1.65,
+          2.05,
+          2.59,
+          3.0,
+          3.62,
+          3.83,
+          4.285,
+          4.565,
+          5.057,
+          5.53
+        ],
+        "curve_y": [
+          9.88,
+          12.185,
+          12.185,
+          12.918,
+          13.416,
+          13.954,
+          14.214,
+          14.385,
+          14.51,
+          14.579,
+          14.786,
+          15.01,
+          15.86
+        ],
+        "slope_lo": 1.8042,
+        "slope_hi": 0.7941,
+        "corr": 0.911,
+        "mae_m": 0.03
+      },
+      "Fusignano": {
+        "n_waves": 3,
+        "lag_hours": 4.92,
+        "lag_minutes": 295,
+        "lag_std_hours": 0.51,
+        "slope": 0.7375,
+        "intercept": 8.1184,
+        "ratio_median": 2.3667,
+        "x_offset": 0.0,
+        "w_ols": 1.0,
+        "curve_x": [
+          0.08,
+          1.07,
+          1.415,
+          1.75,
+          2.16,
+          2.67,
+          3.115,
+          3.752,
+          4.31,
+          4.6,
+          5.06,
+          5.53
+        ],
+        "curve_y": [
+          5.86,
+          8.808,
+          8.808,
+          9.842,
+          10.228,
+          10.57,
+          10.754,
+          10.807,
+          11.367,
+          11.69,
+          12.022,
+          12.12
+        ],
+        "slope_lo": 2.1002,
+        "slope_hi": 0.7385,
+        "corr": 0.934,
+        "mae_m": 0.03
+      },
+      "Alfonsine": {
+        "n_waves": 3,
+        "lag_hours": 6.17,
+        "lag_minutes": 370,
+        "lag_std_hours": 1.03,
+        "slope": 0.8273,
+        "intercept": 7.6925,
+        "ratio_median": 2.3961,
+        "x_offset": 0.0,
+        "w_ols": 1.0,
+        "curve_x": [
+          0.08,
+          1.15,
+          1.44,
+          1.83,
+          2.25,
+          2.7,
+          3.195,
+          3.775,
+          4.345,
+          4.655,
+          5.065,
+          5.53
+        ],
+        "curve_y": [
+          6.69,
+          9.185,
+          9.398,
+          10.07,
+          10.41,
+          10.616,
+          10.673,
+          10.691,
+          11.583,
+          11.88,
+          12.137,
+          12.165
+        ],
+        "slope_lo": 1.7143,
+        "slope_hi": 0.8397,
+        "corr": 0.909,
+        "mae_m": 0.07
+      }
+    },
+    "Ponte Felisio": {
+      "Cotignola": {
+        "n_waves": 3,
+        "lag_hours": 1.75,
+        "lag_minutes": 105,
+        "lag_std_hours": 0.54,
+        "slope": 0.7264,
+        "intercept": 10.9837,
+        "ratio_median": 2.5295,
+        "x_offset": 0.0,
+        "w_ols": 1.0,
+        "curve_x": [
+          1.33,
+          2.643,
+          3.04,
+          3.29,
+          3.64,
+          4.04,
+          4.4,
+          4.805,
+          5.265,
+          5.565,
+          5.938,
+          6.27
+        ],
+        "curve_y": [
+          9.862,
+          12.062,
+          12.172,
+          12.652,
+          13.382,
+          13.81,
+          14.2,
+          14.454,
+          14.52,
+          14.766,
+          15.004,
+          15.86
+        ],
+        "slope_lo": 1.5238,
+        "slope_hi": 0.9598,
+        "corr": 0.929,
+        "mae_m": 0.04
+      },
+      "Fusignano": {
+        "n_waves": 3,
+        "lag_hours": 3.67,
+        "lag_minutes": 220,
+        "lag_std_hours": 0.61,
+        "slope": 0.8585,
+        "intercept": 6.7771,
+        "ratio_median": 2.0218,
+        "x_offset": 0.0,
+        "w_ols": 1.0,
+        "curve_x": [
+          1.195,
+          2.725,
+          3.11,
+          3.413,
+          3.743,
+          4.113,
+          4.42,
+          4.82,
+          5.32,
+          5.57,
+          5.941,
+          6.27
+        ],
+        "curve_y": [
+          5.86,
+          8.689,
+          8.689,
+          9.649,
+          10.145,
+          10.53,
+          10.646,
+          10.811,
+          11.272,
+          11.644,
+          12.015,
+          12.12
+        ],
+        "slope_lo": 1.682,
+        "slope_hi": 0.903,
+        "corr": 0.969,
+        "mae_m": 0.02
+      },
+      "Alfonsine": {
+        "n_waves": 3,
+        "lag_hours": 4.92,
+        "lag_minutes": 295,
+        "lag_std_hours": 1.12,
+        "slope": 0.9671,
+        "intercept": 6.1642,
+        "ratio_median": 2.0469,
+        "x_offset": 0.0,
+        "w_ols": 1.0,
+        "curve_x": [
+          1.01,
+          2.78,
+          3.152,
+          3.49,
+          3.788,
+          4.172,
+          4.475,
+          4.835,
+          5.36,
+          5.615,
+          5.945,
+          6.27
+        ],
+        "curve_y": [
+          6.68,
+          9.041,
+          9.353,
+          9.94,
+          10.32,
+          10.582,
+          10.66,
+          10.697,
+          11.392,
+          11.825,
+          12.143,
+          12.165
+        ],
+        "slope_lo": 1.3104,
+        "slope_hi": 1.0228,
+        "corr": 0.946,
+        "mae_m": 0.05
+      }
+    },
+    "Cotignola": {
+      "Fusignano": {
+        "n_waves": 3,
+        "lag_hours": 1.92,
+        "lag_minutes": 115,
+        "lag_std_hours": 0.2,
+        "slope": 0.7408,
+        "intercept": 0.467,
+        "ratio_median": 0.7642,
+        "x_offset": 0.0,
+        "w_ols": 1.0,
+        "curve_x": [
+          8.41,
+          10.56,
+          12.22,
+          12.65,
+          13.23,
+          13.65,
+          14.175,
+          14.53,
+          14.93,
+          15.26,
+          15.86
+        ],
+        "curve_y": [
+          4.404,
+          5.969,
+          8.816,
+          9.373,
+          10.052,
+          10.306,
+          10.664,
+          11.098,
+          11.933,
+          12.025,
+          12.12
+        ],
+        "slope_lo": 1.1721,
+        "slope_hi": 0.7686,
+        "corr": 0.881,
+        "mae_m": 0.12
+      },
+      "Alfonsine": {
+        "n_waves": 3,
+        "lag_hours": 3.17,
+        "lag_minutes": 190,
+        "lag_std_hours": 0.66,
+        "slope": 0.7863,
+        "intercept": -0.2139,
+        "ratio_median": 0.7636,
+        "x_offset": 0.0,
+        "w_ols": 1.0,
+        "curve_x": [
+          8.41,
+          10.49,
+          12.28,
+          12.72,
+          13.34,
+          13.7,
+          14.205,
+          14.538,
+          14.938,
+          15.26,
+          15.86
+        ],
+        "curve_y": [
+          4.86,
+          6.72,
+          9.292,
+          9.725,
+          10.116,
+          10.382,
+          10.605,
+          11.131,
+          12.081,
+          12.13,
+          12.13
+        ],
+        "slope_lo": 1.1287,
+        "slope_hi": 0.7549,
+        "corr": 0.832,
+        "mae_m": 0.17
+      }
+    },
+    "Fusignano": {
+      "Alfonsine": {
+        "n_waves": 3,
+        "lag_hours": 1.25,
+        "lag_minutes": 75,
+        "lag_std_hours": 0.51,
+        "slope": 1.0051,
+        "intercept": -0.0531,
+        "ratio_median": 0.9992,
+        "x_offset": 0.0,
+        "w_ols": 1.0,
+        "curve_x": [
+          4.33,
+          5.88,
+          8.5,
+          9.11,
+          9.8,
+          10.19,
+          10.51,
+          10.802,
+          11.195,
+          11.59,
+          12.058
+        ],
+        "curve_y": [
+          4.779,
+          6.73,
+          9.033,
+          9.458,
+          10.018,
+          10.204,
+          10.458,
+          10.705,
+          11.306,
+          11.732,
+          12.134
+        ],
+        "slope_lo": 0.9787,
+        "slope_hi": 1.1388,
+        "corr": 0.993,
+        "mae_m": 0.07
+      }
+    },
+    "Alfonsine": {}
+  }
+}

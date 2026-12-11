@@ -1,0 +1,18 @@
+{
+  "Tebano": {
+    "mode": "ml_ensemble",
+    "n_samples": 124,
+    "rmse_m": 0.452,
+    "mae_m": 0.345,
+    "min_obs_m": 0.528,
+    "max_obs_m": 5.768
+  },
+  "Casola Valsenio": {
+    "mode": "ml_ensemble",
+    "n_samples": 124,
+    "rmse_m": 0.211,
+    "mae_m": 0.149,
+    "min_obs_m": -1.725,
+    "max_obs_m": 0.328
+  }
+}

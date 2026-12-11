@@ -1,0 +1,761 @@
+{
+  "basin": "Fiume Senio",
+  "method": "IDW",
+  "power": 2.0,
+  "spacing_m": 500.0,
+  "min_dist_m": 100.0,
+  "crs": "EPSG:25832",
+  "basin_area_km2": 280.01,
+  "grid_points": 1115,
+  "weights": {
+    "Palazzuolo sul Senio": 0.088655,
+    "Monte Albano": 0.086269,
+    "Casola Valsenio": 0.085079,
+    "Tebano": 0.08215,
+    "Bibbiana": 0.071924,
+    "Rontana": 0.062488,
+    "Monte Faggiola": 0.044052,
+    "Monte Romano": 0.038409,
+    "Le Taverne": 0.033978,
+    "Castel del Rio": 0.024547,
+    "S. Cassiano sul Lamone": 0.02436,
+    "Imola Mario Neri": 0.023925,
+    "Marradi": 0.021484,
+    "Borgo Tossignano": 0.019436,
+    "Casaglia": 0.017588,
+    "Imola": 0.01436,
+    "Faenza": 0.011628,
+    "Piancaldoli": 0.010065,
+    "Barco": 0.008467,
+    "Santerno Senio 2": 0.00801,
+    "Tredozio": 0.007966,
+    "Lodolone": 0.00793,
+    "Firenzuola": 0.007819,
+    "Casoni di Romagna": 0.007307,
+    "Modigliana Arpa": 0.007206,
+    "Trebbio": 0.006768,
+    "S. Clemente": 0.006641,
+    "Pratacci": 0.005715,
+    "Sasso Morelli": 0.00491,
+    "Granarolo Faentino": 0.004774,
+    "Santerno Senio 1": 0.004634,
+    "Mordano Bubano": 0.004472,
+    "Castel San Pietro Arpa": 0.004462,
+    "Molinetto": 0.004164,
+    "Monghidoro": 0.00416,
+    "Castrocaro": 0.004085,
+    "Vallicelle": 0.004058,
+    "Rocca San Casciano Meteo": 0.004039,
+    "Loiano Renana": 0.004039,
+    "Prugnolo": 0.003908,
+    "Monte Grosso": 0.003862,
+    "Ponte Braldo": 0.003784,
+    "Loiano Meteo": 0.003784,
+    "Correcchio Sillaro": 0.003621,
+    "Varignana lago rio rosso": 0.003602,
+    "Monte Ceresa": 0.003463,
+    "Premilcuore": 0.003268,
+    "Settefonti": 0.00322,
+    "Lugo RA": 0.003217,
+    "Molino di Zena": 0.003151,
+    "S. Agata sul Santerno": 0.002973,
+    "Madonna dei Fornelli": 0.002883,
+    "S. Zeno": 0.002883,
+    "Forlì Urbana": 0.002677,
+    "Ponte Vico": 0.002668,
+    "Caminate": 0.002536,
+    "Monzuno": 0.002531,
+    "Pianoro": 0.002494,
+    "Invaso": 0.002374,
+    "Centonara": 0.002356,
+    "Farneto": 0.002249,
+    "Corniolo": 0.002022,
+    "Cusercoli": 0.002154,
+    "Ponte Albergone": 0.002152,
+    "Civitella": 0.002028,
+    "Cottede": 0.001914,
+    "Coccolia": 0.001856,
+    "S. Ruffillo Savena": 0.001841,
+    "Massarolo": 0.001832,
+    "Campigna": 0.001808,
+    "Capaccio": 0.001755,
+    "Budrio Olmo": 0.001707,
+    "S. Antonio Arpa": 0.0017,
+    "Voltre": 0.001682,
+    "Paderno": 0.001581,
+    "S. Antonio Renana": 0.001573,
+    "Lastra": 0.001557,
+    "Diga di Brasimone": 0.001544,
+    "Bertinoro": 0.001533,
+    "Diga di Ridracoli": 0.001525,
+    "Villa Ghigi": 0.001509,
+    "S. Pietro in Vincoli": 0.001467,
+    "S. Maria Nova": 0.001456,
+    "Lavezzola": 0.001454,
+    "Mezzolara": 0.001396,
+    "Vergato": 0.001361,
+    "Alfonsine": 0.001287,
+    "Idrovoro Tratturo": 0.001179,
+    "Bassarone cassa": 0.001161,
+    "Matellica": 0.001147,
+    "Ravenna urbana": 0.001066
+  },
+  "subbasins": {
+    "Senio": {
+      "area_km2": 235.71,
+      "grid_points": 942,
+      "weights": {
+        "Palazzuolo sul Senio": 0.100532,
+        "Tebano": 0.095015,
+        "Casola Valsenio": 0.086777,
+        "Bibbiana": 0.082148,
+        "Monte Albano": 0.060343,
+        "Monte Faggiola": 0.04961,
+        "Rontana": 0.042035,
+        "Le Taverne": 0.03583,
+        "Monte Romano": 0.027315,
+        "Imola Mario Neri": 0.026854,
+        "Castel del Rio": 0.026572,
+        "Marradi": 0.021861,
+        "Borgo Tossignano": 0.020287,
+        "Casaglia": 0.019652,
+        "S. Cassiano sul Lamone": 0.018743,
+        "Imola": 0.015654,
+        "Faenza": 0.012834,
+        "Piancaldoli": 0.010719,
+        "Barco": 0.009339,
+        "Santerno Senio 2": 0.008781,
+        "Firenzuola": 0.00851,
+        "Lodolone": 0.008043,
+        "Casoni di Romagna": 0.007681,
+        "Tredozio": 0.007443,
+        "S. Clemente": 0.006899,
+        "Modigliana Arpa": 0.006779,
+        "Trebbio": 0.006485,
+        "Pratacci": 0.005766,
+        "Sasso Morelli": 0.005243,
+        "Granarolo Faentino": 0.005142,
+        "Santerno Senio 1": 0.004985,
+        "Mordano Bubano": 0.004789,
+        "Castel San Pietro Arpa": 0.004668,
+        "Molinetto": 0.004401,
+        "Monghidoro": 0.004383,
+        "Loiano Renana": 0.004232,
+        "Castrocaro": 0.004125,
+        "Prugnolo": 0.004057,
+        "Loiano Meteo": 0.003964,
+        "Ponte Braldo": 0.003964,
+        "Vallicelle": 0.003954,
+        "Rocca San Casciano Meteo": 0.003923,
+        "Correcchio Sillaro": 0.003829,
+        "Monte Grosso": 0.003765,
+        "Varignana lago rio rosso": 0.003745,
+        "Monte Ceresa": 0.003596,
+        "Lugo RA": 0.003425,
+        "Settefonti": 0.00334,
+        "Molino di Zena": 0.003273,
+        "Premilcuore": 0.003233,
+        "S. Agata sul Santerno": 0.003155,
+        "Madonna dei Fornelli": 0.00303,
+        "S. Zeno": 0.002838,
+        "Ponte Vico": 0.002804,
+        "Forlì Urbana": 0.002755,
+        "Monzuno": 0.002643,
+        "Pianoro": 0.002588,
+        "Caminate": 0.002543,
+        "Invaso": 0.002489,
+        "Centonara": 0.002447,
+        "Farneto": 0.002331,
+        "Ponte Albergone": 0.002263,
+        "Corniolo": 0.002032,
+        "Cusercoli": 0.002144,
+        "Civitella": 0.002017,
+        "Cottede": 0.002015,
+        "Coccolia": 0.001925,
+        "Massarolo": 0.001908,
+        "S. Ruffillo Savena": 0.001907,
+        "Campigna": 0.00183,
+        "S. Antonio Arpa": 0.001774,
+        "Budrio Olmo": 0.001774,
+        "Capaccio": 0.001755,
+        "Voltre": 0.001685,
+        "S. Antonio Renana": 0.001641,
+        "Paderno": 0.001638,
+        "Diga di Brasimone": 0.001619,
+        "Villa Ghigi": 0.001562,
+        "Lastra": 0.001561,
+        "Bertinoro": 0.001559,
+        "Diga di Ridracoli": 0.001536,
+        "Lavezzola": 0.00152,
+        "S. Pietro in Vincoli": 0.001518,
+        "S. Maria Nova": 0.001491,
+        "Mezzolara": 0.001448,
+        "Vergato": 0.001416,
+        "Alfonsine": 0.001343,
+        "Idrovoro Tratturo": 0.001229,
+        "Bassarone cassa": 0.001209,
+        "Matellica": 0.001176,
+        "Ravenna urbana": 0.001105
+      }
+    },
+    "Sintria": {
+      "area_km2": 44.3,
+      "grid_points": 173,
+      "weights": {
+        "Monte Albano": 0.22376,
+        "Rontana": 0.168155,
+        "Monte Romano": 0.102096,
+        "Casola Valsenio": 0.076618,
+        "S. Cassiano sul Lamone": 0.05572,
+        "Palazzuolo sul Senio": 0.024435,
+        "Le Taverne": 0.024112,
+        "Marradi": 0.020358,
+        "Bibbiana": 0.016397,
+        "Borgo Tossignano": 0.014965,
+        "Monte Faggiola": 0.013883,
+        "Castel del Rio": 0.01359,
+        "Tebano": 0.012128,
+        "Tredozio": 0.010972,
+        "Modigliana Arpa": 0.009617,
+        "Trebbio": 0.008384,
+        "Imola Mario Neri": 0.008056,
+        "Imola": 0.007402,
+        "Lodolone": 0.007375,
+        "Piancaldoli": 0.006556,
+        "Casaglia": 0.006471,
+        "Pratacci": 0.00554,
+        "Casoni di Romagna": 0.005309,
+        "S. Clemente": 0.005284,
+        "Faenza": 0.005097,
+        "Rocca San Casciano Meteo": 0.004726,
+        "Vallicelle": 0.004683,
+        "Monte Grosso": 0.004441,
+        "Firenzuola": 0.004099,
+        "Castrocaro": 0.003901,
+        "Santerno Senio 2": 0.003846,
+        "Barco": 0.003771,
+        "Premilcuore": 0.003502,
+        "Castel San Pietro Arpa": 0.003377,
+        "S. Zeno": 0.003161,
+        "Sasso Morelli": 0.003129,
+        "Prugnolo": 0.003126,
+        "Loiano Renana": 0.003018,
+        "Monghidoro": 0.002973,
+        "Molinetto": 0.002905,
+        "Varignana lago rio rosso": 0.002853,
+        "Ponte Braldo": 0.002826,
+        "Loiano Meteo": 0.002824,
+        "Granarolo Faentino": 0.002795,
+        "Mordano Bubano": 0.002775,
+        "Monte Ceresa": 0.002762,
+        "Santerno Senio 1": 0.002743,
+        "Settefonti": 0.002591,
+        "Caminate": 0.002523,
+        "Correcchio Sillaro": 0.002514,
+        "Molino di Zena": 0.002506,
+        "Forlì Urbana": 0.002271,
+        "Cusercoli": 0.00223,
+        "Corniolo": 0.001992,
+        "Civitella": 0.002111,
+        "Lugo RA": 0.002102,
+        "Madonna dei Fornelli": 0.0021,
+        "S. Agata sul Santerno": 0.001999,
+        "Pianoro": 0.001999,
+        "Ponte Vico": 0.001944,
+        "Monzuno": 0.00194,
+        "Centonara": 0.00188,
+        "Farneto": 0.001821,
+        "Capaccio": 0.001774,
+        "Invaso": 0.001768,
+        "Campigna": 0.001706,
+        "Voltre": 0.001684,
+        "Ponte Albergone": 0.00156,
+        "Lastra": 0.001552,
+        "S. Ruffillo Savena": 0.001495,
+        "Coccolia": 0.001494,
+        "Diga di Ridracoli": 0.001482,
+        "Massarolo": 0.001434,
+        "Bertinoro": 0.001406,
+        "Cottede": 0.001378,
+        "Budrio Olmo": 0.001354,
+        "S. Antonio Arpa": 0.001311,
+        "Paderno": 0.001286,
+        "S. Maria Nova": 0.001275,
+        "Villa Ghigi": 0.001229,
+        "S. Antonio Renana": 0.001217,
+        "S. Pietro in Vincoli": 0.001201,
+        "Diga di Brasimone": 0.001149,
+        "Mezzolara": 0.001121,
+        "Lavezzola": 0.00111,
+        "Vergato": 0.001068,
+        "Matellica": 0.001001,
+        "Alfonsine": 0.000992,
+        "Idrovoro Tratturo": 0.000913,
+        "Bassarone cassa": 0.000909,
+        "Ravenna urbana": 0.000864
+      }
+    }
+  },
+  "gauges": [
+    {
+      "station_id": "Alfonsine",
+      "lat": 44.50393,
+      "lon": 12.04777
+    },
+    {
+      "station_id": "Barco",
+      "lat": 44.06085,
+      "lon": 11.39765
+    },
+    {
+      "station_id": "Bassarone cassa",
+      "lat": 44.61111,
+      "lon": 11.823
+    },
+    {
+      "station_id": "Bertinoro",
+      "lat": 44.15206,
+      "lon": 12.14217
+    },
+    {
+      "station_id": "Bibbiana",
+      "lat": 44.12973,
+      "lon": 11.5135
+    },
+    {
+      "station_id": "Borgo Tossignano",
+      "lat": 44.27467,
+      "lon": 11.57899
+    },
+    {
+      "station_id": "Budrio Olmo",
+      "lat": 44.54052,
+      "lon": 11.56922
+    },
+    {
+      "station_id": "Caminate",
+      "lat": 44.11438,
+      "lon": 12.00404
+    },
+    {
+      "station_id": "Campigna",
+      "lat": 43.87178,
+      "lon": 11.7472
+    },
+    {
+      "station_id": "Capaccio",
+      "lat": 43.92525,
+      "lon": 11.89186
+    },
+    {
+      "station_id": "Casaglia",
+      "lat": 44.03811,
+      "lon": 11.51757
+    },
+    {
+      "station_id": "Casola Valsenio",
+      "lat": 44.22714,
+      "lon": 11.63234
+    },
+    {
+      "station_id": "Casoni di Romagna",
+      "lat": 44.2536,
+      "lon": 11.42536
+    },
+    {
+      "station_id": "Castel San Pietro Arpa",
+      "lat": 44.41112,
+      "lon": 11.59701
+    },
+    {
+      "station_id": "Castel del Rio",
+      "lat": 44.21436,
+      "lon": 11.50565
+    },
+    {
+      "station_id": "Castrocaro",
+      "lat": 44.17012,
+      "lon": 11.9494
+    },
+    {
+      "station_id": "Centonara",
+      "lat": 44.47195,
+      "lon": 11.51056
+    },
+    {
+      "station_id": "Civitella",
+      "lat": 43.99349,
+      "lon": 11.9453
+    },
+    {
+      "station_id": "Coccolia",
+      "lat": 44.29769,
+      "lon": 12.11085
+    },
+    {
+      "station_id": "Corniolo",
+      "lat": 43.90708,
+      "lon": 11.79314
+    },
+    {
+      "station_id": "Corniolo",
+      "lat": 43.92426,
+      "lon": 11.7933
+    },
+    {
+      "station_id": "Correcchio Sillaro",
+      "lat": 44.45013,
+      "lon": 11.7296
+    },
+    {
+      "station_id": "Cottede",
+      "lat": 44.10962,
+      "lon": 11.16931
+    },
+    {
+      "station_id": "Cusercoli",
+      "lat": 44.04111,
+      "lon": 11.9819
+    },
+    {
+      "station_id": "Diga di Brasimone",
+      "lat": 44.12921,
+      "lon": 11.11764
+    },
+    {
+      "station_id": "Diga di Ridracoli",
+      "lat": 43.87008,
+      "lon": 11.83866
+    },
+    {
+      "station_id": "Faenza",
+      "lat": 44.28688,
+      "lon": 11.89148
+    },
+    {
+      "station_id": "Farneto",
+      "lat": 44.43615,
+      "lon": 11.40684
+    },
+    {
+      "station_id": "Firenzuola",
+      "lat": 44.12201,
+      "lon": 11.37465
+    },
+    {
+      "station_id": "Forlì Urbana",
+      "lat": 44.22039,
+      "lon": 12.04182
+    },
+    {
+      "station_id": "Granarolo Faentino",
+      "lat": 44.36161,
+      "lon": 11.92193
+    },
+    {
+      "station_id": "Idrovoro Tratturo",
+      "lat": 44.55489,
+      "lon": 11.9946
+    },
+    {
+      "station_id": "Imola",
+      "lat": 44.34535,
+      "lon": 11.71292
+    },
+    {
+      "station_id": "Imola Mario Neri",
+      "lat": 44.3332,
+      "lon": 11.74953
+    },
+    {
+      "station_id": "Invaso",
+      "lat": 44.22625,
+      "lon": 11.22257
+    },
+    {
+      "station_id": "Lastra",
+      "lat": 43.90358,
+      "lon": 11.90114
+    },
+    {
+      "station_id": "Lavezzola",
+      "lat": 44.5635,
+      "lon": 11.84403
+    },
+    {
+      "station_id": "Le Taverne",
+      "lat": 44.24923,
+      "lon": 11.5875
+    },
+    {
+      "station_id": "Lodolone",
+      "lat": 44.19758,
+      "lon": 11.87488
+    },
+    {
+      "station_id": "Loiano Meteo",
+      "lat": 44.26087,
+      "lon": 11.3282
+    },
+    {
+      "station_id": "Loiano Renana",
+      "lat": 44.26352,
+      "lon": 11.34155
+    },
+    {
+      "station_id": "Lugo RA",
+      "lat": 44.4177,
+      "lon": 11.91331
+    },
+    {
+      "station_id": "Madonna dei Fornelli",
+      "lat": 44.21571,
+      "lon": 11.25681
+    },
+    {
+      "station_id": "Marradi",
+      "lat": 44.07741,
+      "lon": 11.61388
+    },
+    {
+      "station_id": "Massarolo",
+      "lat": 44.53533,
+      "lon": 11.61491
+    },
+    {
+      "station_id": "Matellica",
+      "lat": 44.23218,
+      "lon": 12.23401
+    },
+    {
+      "station_id": "Mezzolara",
+      "lat": 44.57105,
+      "lon": 11.53379
+    },
+    {
+      "station_id": "Modigliana Arpa",
+      "lat": 44.12022,
+      "lon": 11.80825
+    },
+    {
+      "station_id": "Molinetto",
+      "lat": 44.43479,
+      "lon": 11.69647
+    },
+    {
+      "station_id": "Molino di Zena",
+      "lat": 44.34516,
+      "lon": 11.36785
+    },
+    {
+      "station_id": "Monghidoro",
+      "lat": 44.22519,
+      "lon": 11.32364
+    },
+    {
+      "station_id": "Monte Albano",
+      "lat": 44.22432,
+      "lon": 11.67342
+    },
+    {
+      "station_id": "Monte Ceresa",
+      "lat": 44.34746,
+      "lon": 11.39303
+    },
+    {
+      "station_id": "Monte Faggiola",
+      "lat": 44.1444,
+      "lon": 11.49666
+    },
+    {
+      "station_id": "Monte Grosso",
+      "lat": 44.07186,
+      "lon": 11.87238
+    },
+    {
+      "station_id": "Monte Romano",
+      "lat": 44.13487,
+      "lon": 11.65293
+    },
+    {
+      "station_id": "Monzuno",
+      "lat": 44.28002,
+      "lon": 11.26172
+    },
+    {
+      "station_id": "Mordano Bubano",
+      "lat": 44.42099,
+      "lon": 11.80877
+    },
+    {
+      "station_id": "Paderno",
+      "lat": 44.45556,
+      "lon": 11.31083
+    },
+    {
+      "station_id": "Palazzuolo sul Senio",
+      "lat": 44.11647,
+      "lon": 11.54608
+    },
+    {
+      "station_id": "Piancaldoli",
+      "lat": 44.2148,
+      "lon": 11.43299
+    },
+    {
+      "station_id": "Pianoro",
+      "lat": 44.37101,
+      "lon": 11.3399
+    },
+    {
+      "station_id": "Ponte Albergone",
+      "lat": 44.40142,
+      "lon": 12.02381
+    },
+    {
+      "station_id": "Ponte Braldo",
+      "lat": 44.26279,
+      "lon": 11.99295
+    },
+    {
+      "station_id": "Ponte Vico",
+      "lat": 44.33002,
+      "lon": 12.03134
+    },
+    {
+      "station_id": "Pratacci",
+      "lat": 44.00237,
+      "lon": 11.66536
+    },
+    {
+      "station_id": "Premilcuore",
+      "lat": 43.98494,
+      "lon": 11.78709
+    },
+    {
+      "station_id": "Prugnolo",
+      "lat": 44.38998,
+      "lon": 11.49457
+    },
+    {
+      "station_id": "Ravenna urbana",
+      "lat": 44.415,
+      "lon": 12.20003
+    },
+    {
+      "station_id": "Rocca San Casciano Meteo",
+      "lat": 44.05597,
+      "lon": 11.84312
+    },
+    {
+      "station_id": "Rontana",
+      "lat": 44.22699,
+      "lon": 11.73784
+    },
+    {
+      "station_id": "S. Agata sul Santerno",
+      "lat": 44.44853,
+      "lon": 11.86667
+    },
+    {
+      "station_id": "S. Antonio Arpa",
+      "lat": 44.55254,
+      "lon": 11.69918
+    },
+    {
+      "station_id": "S. Antonio Renana",
+      "lat": 44.56532,
+      "lon": 11.71696
+    },
+    {
+      "station_id": "S. Cassiano sul Lamone",
+      "lat": 44.14833,
+      "lon": 11.69139
+    },
+    {
+      "station_id": "S. Clemente",
+      "lat": 44.31916,
+      "lon": 11.49065
+    },
+    {
+      "station_id": "S. Maria Nova",
+      "lat": 44.21506,
+      "lon": 12.16992
+    },
+    {
+      "station_id": "S. Pietro in Vincoli",
+      "lat": 44.31392,
+      "lon": 12.1602
+    },
+    {
+      "station_id": "S. Ruffillo Savena",
+      "lat": 44.45378,
+      "lon": 11.36519
+    },
+    {
+      "station_id": "S. Zeno",
+      "lat": 44.0211,
+      "lon": 11.88026
+    },
+    {
+      "station_id": "Santerno Senio 1",
+      "lat": 44.40099,
+      "lon": 11.86376
+    },
+    {
+      "station_id": "Santerno Senio 2",
+      "lat": 44.36821,
+      "lon": 11.83876
+    },
+    {
+      "station_id": "Sasso Morelli",
+      "lat": 44.41953,
+      "lon": 11.75408
+    },
+    {
+      "station_id": "Settefonti",
+      "lat": 44.40274,
+      "lon": 11.46209
+    },
+    {
+      "station_id": "Tebano",
+      "lat": 44.29424,
+      "lon": 11.78295
+    },
+    {
+      "station_id": "Trebbio",
+      "lat": 44.13697,
+      "lon": 11.83716
+    },
+    {
+      "station_id": "Tredozio",
+      "lat": 44.082,
+      "lon": 11.74533
+    },
+    {
+      "station_id": "Vallicelle",
+      "lat": 44.02939,
+      "lon": 11.8049
+    },
+    {
+      "station_id": "Varignana lago rio rosso",
+      "lat": 44.41408,
+      "lon": 11.52486
+    },
+    {
+      "station_id": "Vergato",
+      "lat": 44.2878,
+      "lon": 11.11313
+    },
+    {
+      "station_id": "Villa Ghigi",
+      "lat": 44.47611,
+      "lon": 11.32556
+    },
+    {
+      "station_id": "Voltre",
+      "lat": 44.03248,
+      "lon": 12.04326
+    }
+  ]
+}
