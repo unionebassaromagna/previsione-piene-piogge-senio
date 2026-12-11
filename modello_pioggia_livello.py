@@ -367,8 +367,11 @@ def train_rainfall_level_models(
         "models": models_dict,
     }
     if save_artifacts:
-        joblib.dump(bundle, MODEL_BUNDLE_PATH)
-        METRICS_PATH.write_text(json.dumps(metrics_dict, indent=2, ensure_ascii=False), encoding="utf-8")
+        try:
+            joblib.dump(bundle, MODEL_BUNDLE_PATH)
+            METRICS_PATH.write_text(json.dumps(metrics_dict, indent=2, ensure_ascii=False), encoding="utf-8")
+        except OSError:
+            pass
 
     return bundle, metrics_dict
 
@@ -396,9 +399,11 @@ def predict_upstream_levels(
     evolvono dinamicamente ora per ora seguendo le piogge osservate e previste.
     """
     if bundle is None:
-        if not MODEL_BUNDLE_PATH.exists():
-            raise FileNotFoundError(f"Modello non trovato: {MODEL_BUNDLE_PATH}")
-        bundle = joblib.load(MODEL_BUNDLE_PATH)
+        if MODEL_BUNDLE_PATH.exists():
+            bundle = joblib.load(MODEL_BUNDLE_PATH)
+        else:
+            aligned_auto, _ = build_historical_rainfall_level_dataset(use_cache=True)
+            bundle, _ = train_rainfall_level_models(aligned_auto, save_artifacts=True)
 
     sorted_df = rainfall_df.sort_index()
     if forecast_start_utc is not None:

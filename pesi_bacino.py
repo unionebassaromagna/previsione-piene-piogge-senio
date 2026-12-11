@@ -9,12 +9,13 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Tuple, Union
+from typing import TYPE_CHECKING, Dict, Iterable, List, Optional, Tuple, Union
 
-import geopandas as gpd
 import numpy as np
 import pandas as pd
-from shapely.geometry import Point
+
+if TYPE_CHECKING:
+    import geopandas as gpd
 
 BASE_DIR = Path(__file__).resolve().parent
 WEIGHTS_CACHE_PATH = BASE_DIR / "pesi_senio.json"
@@ -26,6 +27,8 @@ def load_rain_gauges(gauges_path: Path) -> gpd.GeoDataFrame:
     Carica l'anagrafica dei pluviometri da CSV o GeoJSON/JSON.
     Accetta colonne flessibili per id, nome, latitudine e longitudine.
     """
+    import geopandas as gpd
+
     if not gauges_path.exists():
         raise FileNotFoundError(f"File anagrafica pluviometri non trovato: {gauges_path}")
 
@@ -104,6 +107,8 @@ def _generate_grid_points_inside(geom, spacing_m: float = 500.0) -> np.ndarray:
     cand_y = yy.ravel()
 
     # Filtro rapido tramite bounding box o contains
+    from shapely.geometry import Point
+
     pts = [Point(float(x), float(y)) for x, y in zip(cand_x, cand_y)]
     inside_mask = np.array([geom.covers(p) for p in pts], dtype=bool)
 
@@ -167,6 +172,8 @@ def compute_idw_weights(
     Calcola i pesi IDW dei pluviometri sull'intero bacino del Senio (e Sintria se
     presente) e sui singoli sotto-bacini eventualmente presenti negli shapefile.
     """
+    import geopandas as gpd
+
     shp_paths = [basin_shp_path] if isinstance(basin_shp_path, Path) else list(basin_shp_path)
     if not shp_paths:
         raise ValueError("Nessuno shapefile bacino specificato.")
