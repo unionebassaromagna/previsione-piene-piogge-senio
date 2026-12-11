@@ -34,24 +34,18 @@ from meteo_arpae_rt import (
     load_and_compute_models,
 )
 from modello_pioggia_livello import (
-    MODEL_BUNDLE_PATH,
     UPSTREAM_STATIONS,
     build_all_station_curves,
-    build_historical_rainfall_level_dataset,
+    load_or_train_rain_level_bundle,
     predict_upstream_levels,
     to_propagation_inputs,
-    train_rainfall_level_models,
 )
 from pesi_bacino import WEIGHTS_CACHE_PATH, load_weights_cache
 from propagazione_picchi import load_propagation_model, propagate_peaks
 
 
 def _load_or_train_rain_level_bundle() -> dict:
-    if MODEL_BUNDLE_PATH.exists():
-        return joblib.load(MODEL_BUNDLE_PATH)
-    aligned, _ = build_historical_rainfall_level_dataset(use_cache=True)
-    bundle, _ = train_rainfall_level_models(aligned, save_artifacts=True)
-    return bundle
+    return load_or_train_rain_level_bundle()
 
 
 def _download_current_arpae_gz(year_month: Optional[str] = None) -> bytes:

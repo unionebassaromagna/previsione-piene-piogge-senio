@@ -15,6 +15,7 @@ from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 import joblib
 import numpy as np
 import pandas as pd
+import sklearn
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import Ridge
 from sklearn.pipeline import Pipeline
@@ -29,6 +30,7 @@ CLEAN_DATA_PATH = BASE_DIR / "dati_puliti_senio.csv"
 ALIGNED_CACHE_PATH = BASE_DIR / "storico_pioggia_livelli_senio.csv"
 MODEL_BUNDLE_PATH = BASE_DIR / "modello_pioggia_livello.joblib"
 METRICS_PATH = BASE_DIR / "metriche_pioggia_livello.json"
+_RUNTIME_BUNDLE_CACHE: Optional[dict] = None
 
 UPSTREAM_STATIONS = ("Tebano", "Casola Valsenio")
 ROLLING_WINDOWS_H = (1, 3, 6, 12, 24)
@@ -361,19 +363,54 @@ def train_rainfall_level_models(
             "max_obs_m": round(float(np.max(y)), 3),
         }
 
+    global _RUNTIME_BUNDLE_CACHE
     bundle = {
         "basin": "Fiume Senio + Sintria",
+        "sklearn_version": sklearn.__version__,
         "feature_cols": list(FEATURE_COLS),
         "models": models_dict,
     }
+    _RUNTIME_BUNDLE_CACHE = bundle
     if save_artifacts:
         try:
             joblib.dump(bundle, MODEL_BUNDLE_PATH)
             METRICS_PATH.write_text(json.dumps(metrics_dict, indent=2, ensure_ascii=False), encoding="utf-8")
-        except OSError:
+        except Exception:
             pass
 
     return bundle, metrics_dict
+
+
+def load_or_train_rain_level_bundle(path: Path = MODEL_BUNDLE_PATH) -> dict:
+    """
+    Carica `modello_pioggia_livello.joblib` in modo tollerante alle differenze di versione
+    Python / scikit-learn (es. Windows locale vs Linux Python 3.14 su Streamlit Cloud).
+    Se il file manca, è incompatibile o fallisce `joblib.load`, ri-addestra al volo in ~0.15s
+    da `storico_pioggia_livelli_senio.csv` e mantiene il bundle in cache RAM.
+    """
+    global _RUNTIME_BUNDLE_CACHE
+    if _RUNTIME_BUNDLE_CACHE is not None:
+        return _RUNTIME_BUNDLE_CACHE
+
+    bundle = None
+    if path.exists():
+        try:
+            loaded = joblib.load(path)
+            if (
+                isinstance(loaded, dict)
+                and loaded.get("sklearn_version") == sklearn.__version__
+                and "models" in loaded
+            ):
+                bundle = loaded
+        except Exception:
+            bundle = None
+
+    if bundle is None:
+        aligned_auto, _ = build_historical_rainfall_level_dataset(use_cache=True)
+        bundle, _ = train_rainfall_level_models(aligned_auto, save_artifacts=True)
+
+    _RUNTIME_BUNDLE_CACHE = bundle
+    return bundle
 
 
 def _fallback_predict(feat_df: pd.DataFrame, base_level_m: float) -> np.ndarray:
@@ -399,11 +436,7 @@ def predict_upstream_levels(
     evolvono dinamicamente ora per ora seguendo le piogge osservate e previste.
     """
     if bundle is None:
-        if MODEL_BUNDLE_PATH.exists():
-            bundle = joblib.load(MODEL_BUNDLE_PATH)
-        else:
-            aligned_auto, _ = build_historical_rainfall_level_dataset(use_cache=True)
-            bundle, _ = train_rainfall_level_models(aligned_auto, save_artifacts=True)
+        bundle = load_or_train_rain_level_bundle(MODEL_BUNDLE_PATH)
 
     sorted_df = rainfall_df.sort_index()
     if forecast_start_utc is not None:
