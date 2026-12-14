@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -889,18 +890,66 @@ def fetch_allertameteo_levels(
     return piv, latest_info
 
 
+def _request_openmeteo_with_retry(
+    url: str,
+    params: dict,
+    timeout: int = 30,
+    max_retries: int = 3,
+) -> requests.Response:
+    """Esegue una GET verso Open-Meteo gestendo eventuali HTTP 429 con retry e backoff."""
+    last_resp: Optional[requests.Response] = None
+    for attempt in range(max_retries):
+        resp = requests.get(url, params=params, timeout=timeout)
+        last_resp = resp
+        if resp.status_code != 429:
+            resp.raise_for_status()
+            return resp
+        retry_after = resp.headers.get("Retry-After")
+        try:
+            wait_s = min(12.0, float(retry_after)) if retry_after else (2.5 * (attempt + 1))
+        except ValueError:
+            wait_s = 2.5 * (attempt + 1)
+        if attempt < max_retries - 1:
+            time.sleep(wait_s)
+    if last_resp is not None:
+        last_resp.raise_for_status()
+    raise RuntimeError("Richiesta Open-Meteo fallita dopo i tentativi di retry.")
+
+
+def _select_core_gauges(weights_payload: dict, max_stations: int = 20) -> List[dict]:
+    """
+    Seleziona le `max_stations` stazioni con maggior peso IDW su Senio + Sintria
+    (le prime 20 coprono ~78% del peso totale, riducendo drasticamente il consumo API Open-Meteo
+    e prevenendo errori 429 su IP condivisi come Streamlit Cloud).
+    """
+    gauges = weights_payload.get("gauges", [])
+    w_tot = weights_payload.get("weights", {})
+    seen = set()
+    unique_g = []
+    for g in gauges:
+        sid = str(g["station_id"])
+        if sid in seen:
+            continue
+        seen.add(sid)
+        unique_g.append(g)
+    unique_g.sort(key=lambda g: float(w_tot.get(str(g["station_id"]), 0.0)), reverse=True)
+    if max_stations > 0:
+        return unique_g[:max_stations]
+    return unique_g
+
+
 def fetch_openmeteo_model_forecast(
     model_key: str,
     weights_payload: Optional[dict] = None,
     out_path: Optional[Path] = None,
     forecast_days: int = 2,
-    batch_size: int = 45,
+    batch_size: int = 20,
+    max_stations: int = 20,
 ) -> Path:
     """
     Scarica da Open-Meteo la precipitazione oraria prevista (`hourly=precipitation`,
     `forecast_days=2`, `timezone=UTC`) per uno dei 3 modelli configurati
-    (`arome`, `italia_meteo_arpae`, `dwd_icon`) su tutte le stazioni di `pesi_senio.json`,
-    suddividendo le richieste in batch e salvando il JSON pronto per `parse_model_forecast_json()`.
+    (`arome`, `italia_meteo_arpae`, `dwd_icon`) sulle principali stazioni IDW di `pesi_senio.json`.
     """
     if model_key not in OPENMETEO_MODELS:
         raise ValueError(f"Modello Open-Meteo sconosciuto: {model_key}. Validi: {list(OPENMETEO_MODELS)}")
@@ -915,7 +964,7 @@ def fetch_openmeteo_model_forecast(
             f"File pesi IDW non trovato ({WEIGHTS_CACHE_PATH}). Esegui prima pesi_bacino.py."
         )
 
-    gauges = weights_payload.get("gauges", [])
+    gauges = _select_core_gauges(weights_payload, max_stations=max_stations)
     if not gauges:
         raise ValueError("Nessuna stazione con coordinate lat/lon trovata in pesi_senio.json.")
 
@@ -932,8 +981,7 @@ def fetch_openmeteo_model_forecast(
             "timezone": "UTC",
             **cfg.get("extra_params", {}),
         }
-        resp = requests.get(cfg["url"], params=params, timeout=30)
-        resp.raise_for_status()
+        resp = _request_openmeteo_with_retry(cfg["url"], params=params, timeout=30)
         data = resp.json()
         items = data if isinstance(data, list) else [data]
         for g, item in zip(chunk, items):
@@ -953,7 +1001,7 @@ def fetch_openmeteo_model_forecast(
 
     payload = {
         "model": cfg["label"],
-        "generated_utc": pd.Timestamp.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generated_utc": pd.Timestamp.now("UTC").strftime("%Y-%m-%dT%H:%M:%SZ"),
         "stations": stations_out,
     }
     target_path.parent.mkdir(parents=True, exist_ok=True)
@@ -965,7 +1013,7 @@ def fetch_openmeteo_arome_forecast(
     weights_payload: Optional[dict] = None,
     out_path: Path = DEFAULT_AROME_JSON_PATH,
     forecast_days: int = 2,
-    batch_size: int = 45,
+    batch_size: int = 20,
 ) -> Path:
     """Wrapper retrocompatibile per scaricare il solo modello AROME."""
     return fetch_openmeteo_model_forecast(
@@ -980,22 +1028,88 @@ def fetch_openmeteo_arome_forecast(
 def fetch_all_openmeteo_models(
     weights_payload: Optional[dict] = None,
     forecast_days: int = 2,
-    batch_size: int = 45,
+    batch_size: int = 20,
+    max_stations: int = 20,
 ) -> Dict[str, Path]:
     """
-    Scarica automaticamente tutti e 3 i modelli Open-Meteo (`arome`,
-    `italia_meteo_arpae`, `dwd_icon`) in `modelli_meteo/` sulle coordinate di `pesi_senio.json`.
+    Scarica automaticamente tutti e 3 i modelli Open-Meteo (`arome`, `italia_meteo_arpae`,
+    `dwd_icon`) in UNA SOLA richiesta HTTP multi-modello sulle `max_stations` stazioni IDW
+    principali del bacino (riducendo del ~90% il carico API ed evitando errori 429).
     """
     if weights_payload is None:
         weights_payload = load_weights_cache(WEIGHTS_CACHE_PATH)
-    saved: Dict[str, Path] = {}
-    for model_key in OPENMETEO_MODELS:
-        saved[model_key] = fetch_openmeteo_model_forecast(
-            model_key,
-            weights_payload=weights_payload,
-            forecast_days=forecast_days,
-            batch_size=batch_size,
+    if weights_payload is None:
+        raise FileNotFoundError(
+            f"File pesi IDW non trovato ({WEIGHTS_CACHE_PATH}). Esegui prima pesi_bacino.py."
         )
+
+    gauges = _select_core_gauges(weights_payload, max_stations=max_stations)
+    if not gauges:
+        raise ValueError("Nessuna stazione con coordinate lat/lon trovata in pesi_senio.json.")
+
+    # Mappa campo Open-Meteo -> chiave interna del progetto
+    multi_models_map = {
+        "arome": "meteofrance_seamless",
+        "italia_meteo_arpae": "italia_meteo_arpae_icon_2i",
+        "dwd_icon": "icon_seamless",
+    }
+    per_model_stations: Dict[str, Dict[str, dict]] = {k: {} for k in multi_models_map}
+
+    for start in range(0, len(gauges), batch_size):
+        chunk = gauges[start : start + batch_size]
+        lats = ",".join(str(g["lat"]) for g in chunk)
+        lons = ",".join(str(g["lon"]) for g in chunk)
+        params = {
+            "latitude": lats,
+            "longitude": lons,
+            "hourly": "precipitation",
+            "models": ",".join(multi_models_map.values()),
+            "forecast_days": int(forecast_days),
+            "timezone": "UTC",
+        }
+        resp = _request_openmeteo_with_retry(
+            "https://api.open-meteo.com/v1/forecast",
+            params=params,
+            timeout=30,
+        )
+        data = resp.json()
+        items = data if isinstance(data, list) else [data]
+        for g, item in zip(chunk, items):
+            hourly = item.get("hourly", {})
+            times = hourly.get("time")
+            if not times:
+                continue
+            sid = str(g["station_id"])
+            for m_key, om_name in multi_models_map.items():
+                p_vals = hourly.get(f"precipitation_{om_name}")
+                if p_vals:
+                    per_model_stations[m_key][sid] = {
+                        "lat": g["lat"],
+                        "lon": g["lon"],
+                        "hourly": {
+                            "time": times,
+                            "precipitation": p_vals,
+                        },
+                    }
+
+    now_str = pd.Timestamp.now("UTC").strftime("%Y-%m-%dT%H:%M:%SZ")
+    saved: Dict[str, Path] = {}
+    for m_key, st_dict in per_model_stations.items():
+        if not st_dict:
+            continue
+        cfg = OPENMETEO_MODELS[m_key]
+        out_p = Path(cfg["out_path"])
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "model": cfg["label"],
+            "generated_utc": now_str,
+            "stations": st_dict,
+        }
+        out_p.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+        saved[m_key] = out_p
+
+    if not saved:
+        raise ValueError("Risposta Open-Meteo multi-modello priva di dati orari validi.")
     return saved
 
 

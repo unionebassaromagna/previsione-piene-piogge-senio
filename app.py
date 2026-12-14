@@ -1393,7 +1393,7 @@ with tab_meteo_rt:
             )
 
         if all_models_clicked:
-            with st.spinner("Download AROME, ICON 2I e ICON D2 da Open-Meteo (92 stazioni)..."):
+            with st.spinner("Download AROME, ICON 2I e ICON D2 da Open-Meteo (richiesta unica su 20 stazioni principali)..."):
                 try:
                     _saved_map = _fetch_all_models()
                     st.success(
@@ -1403,7 +1403,13 @@ with tab_meteo_rt:
                     _model_files = _discover_models(_base_dir)
                     run_rt_clicked = True
                 except Exception as _exc_models:
-                    st.error(f"Errore download modelli Open-Meteo: {_exc_models}")
+                    if "429" in str(_exc_models):
+                        st.warning(
+                            "Open-Meteo ha temporaneamente limitato le richieste dall'IP condiviso di Streamlit Cloud (HTTP 429). "
+                            "Attendi circa 1 minuto e riprova; nel frattempo puoi continuare a usare gli ultimi modelli salvati."
+                        )
+                    else:
+                        st.error(f"Errore download modelli Open-Meteo: {_exc_models}")
 
         _sat_changed = (
             "meteo_rt_result" in st.session_state
