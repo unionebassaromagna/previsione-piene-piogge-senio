@@ -775,24 +775,28 @@ def render_historical_replay_ui(st_mod, go_mod, soil_saturation_pct: float = 50.
             mk: {r["stazione"]: r for r in by_model[mk]["downstream_table"]}
             for mk in _ordered if mk in by_model
         }
+        def _fmt_peak_cell(lvl, tm) -> str:
+            if lvl is None or pd.isna(lvl):
+                return "—"
+            if tm is not None and pd.notna(tm):
+                return f"{float(lvl):.2f} m ({str(tm)[11:16]} UTC)"
+            return f"{float(lvl):.2f} m"
+
         _rows = []
         for _br in ds_table:
             _st = _br["stazione"]
             _rec = {
                 "Stazione": _st,
-                "Picco Reale 48h (m)": _br.get("picco_reale_m"),
+                "Picco Reale 48h (m)": _fmt_peak_cell(
+                    _br.get("picco_reale_m"),
+                    _br.get("ora_picco_reale_utc"),
+                ),
             }
             for _mk in _ordered:
                 if _mk not in _lookup:
                     continue
                 _rm = _lookup[_mk].get(_st, {})
-                _lv = _rm.get("livello_m")
-                _tm = _rm.get("orario")
-                _rec[_labels[_mk]] = (
-                    f"{float(_lv):.2f} m ({str(_tm)[11:16]} UTC)"
-                    if (_lv is not None and _tm is not None and pd.notna(_tm))
-                    else (f"{float(_lv):.2f} m" if _lv is not None else "—")
-                )
+                _rec[_labels[_mk]] = _fmt_peak_cell(_rm.get("livello_m"), _rm.get("orario"))
             _rows.append(_rec)
         if _rows:
             st_mod.dataframe(pd.DataFrame(_rows), use_container_width=True, hide_index=True)
